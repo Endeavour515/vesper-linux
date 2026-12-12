@@ -3,11 +3,17 @@
 type: dnf
 repos:
   files:
-    - https://negativo17.org/repos/fedora-steam.repo
-    - https://negativo17.org/repos/fedora-multimedia.repo
+    - https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo
+  keys:
+    - https://repos.fyralabs.com/terra45/key.asc
+  # # files:
+  #   - https://negativo17.org/repos/fedora-steam.repo
+  #   - https://negativo17.org/repos/fedora-multimedia.repo
+  # nonfree: rpmfusion
+
 
 install:
-  install-weak-deps: false
+  install-weak-deps: true
   packages:
     - steam
     - steam-devices

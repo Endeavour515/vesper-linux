@@ -1,0 +1,6 @@
+modules:
+  - type: script
+    env:
+      NVIDIA_LOCAL_REPO_URL: "https://developer.download.nvidia.com/compute/nvidia-driver/615.71.10/local_installers/nvidia-driver-local-repo-fedora44-615.71.10-1.0-1.x86_64.rpm"
+    scripts:
+      - installnvidia.sh
