@@ -10,7 +10,7 @@ echo "Installing NVIDIA 615 local repository RPM..."
 dnf install -y "${NVIDIA_LOCAL_REPO_URL}"
 
 echo "Installing NVIDIA open kernel modules (nvidia-open)..."
-dnf install -y nvidia-open
+dnf install -y nvidia-open nvidia-driver kmod-nvidia-open-dkms
 
 # Optional variants from the NVIDIA Fedora guide (uncomment if needed):
 # Compute-only: dnf install -y nvidia-driver-cuda kmod-nvidia-open-dkms
