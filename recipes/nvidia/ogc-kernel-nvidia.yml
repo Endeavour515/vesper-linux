@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/module-v1.json
+---
+type: containerfile
+snippets:
+  - |
+    RUN rpm -qa 'mesa*' --qf '%{NAME}-%{EPOCH}:%{VERSION}-%{RELEASE}.%{ARCH}\n' | grep ':1:' || true
+        RUN dnf5 distro-sync -y --allowerasing --allow-downgrade 'mesa*' || \
+            rpm -qa 'mesa*' --qf '%{EPOCH}:%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}\n' | awk -F'[: ]' '/^1:/{print $2}' | xargs -r rpm -e --nodeps
+    RUN --mount=type=bind,from=ghcr.io/ublue-os/akmods:ogc-45,src=/kernel-rpms,dst=/tmp/kernel-rpms \
+    ls -la /tmp/kernel-rpms && \
+    rpm -qa 'kernel*' | xargs -r rpm -e --nodeps && \
+    dnf5 install -y --nogpgcheck --allowerasing /tmp/kernel-rpms/*.rpm && \
+    dnf5 versionlock add 'kernel*' && \
+    rpm -qa 'kernel*' --provides | grep kernel-uname-r
+...
