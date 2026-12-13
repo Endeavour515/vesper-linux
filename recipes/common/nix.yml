@@ -1,6 +1,27 @@
-# yaml-language-server: $schema=https://schema.blue-build.org/script-v2.json
----
-type: script
-scripts:
-  - nix.sh # example: run files/scripts/myscript.sh
-...
+modules:
+  - type: script
+    snippets:
+      - |
+        set -oue pipefail
+        TMP_DIR=$(mktemp -d)
+        git clone --depth=1 https://github.com/Zena-Linux/zix.git "${TMP_DIR}/zix"
+        cd "${TMP_DIR}/zix"
+
+        mkdir -p dist /usr/local/bin
+        if [ -x ./build.sh ]; then
+          ./build.sh
+        fi
+
+        if [ -f dist/zix ]; then
+          install -D -m 0755 dist/zix /usr/local/bin/zix
+        elif [ -d src ]; then
+          python3 -m zipapp src -p "/usr/bin/env python3" -o /usr/local/bin/zix
+          chmod 0755 /usr/local/bin/zix
+        elif [ -f zix ]; then
+          install -D -m 0755 ./zix /usr/local/bin/zix
+        else
+          echo "Could not locate built zix artifact in ${TMP_DIR}/zix" >&2
+          exit 1
+        fi
+
+        rm -rf "${TMP_DIR}"
