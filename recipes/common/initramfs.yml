@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/modules/dnf-v2.json
+---
+type: initramfs
+...
