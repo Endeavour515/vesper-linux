@@ -3,4 +3,5 @@
 type: akmods
 base: ogc
 nvidia-driver: nvidia-open
+install: [] # Optional: add extra akmods like v4l2loopback here if needed
 ...

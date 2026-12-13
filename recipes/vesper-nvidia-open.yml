@@ -15,11 +15,12 @@ labels:
 # module configuration, executed in order
 # you can include multiple instances of the same module
 modules:
-  - from-file: nvidia/ogc-kernel-nvidia.yml
+  - from-file: common/ogc-kernel.yml
+  - from-file: nvidia/akmods.yml
+  - from-file: nvidia/kargs.yml
   - from-file: nvidia/os-release.yml
   - from-file: common/steam.yml
   - from-file: common/files.yml
-  # - from-file: common/kargs.yml
   - from-file: common/dnf.yml
   - from-file: common/systemd.yml
   - from-file: common/flatpak.yml
