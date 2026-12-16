@@ -6,8 +6,9 @@ name: vesper-nvidia-open
 description: Ublue with noctallia and Umbriel
 
 # the base image to build on top of (FROM) and the version tag to use
-# base-image: ghcr.io/ublue-os/base-main
-base-image: ghcr.io/blue-build/base-images/fedora-base-nvidia-open
+base-image: ghcr.io/ublue-os/base-main
+# base-image: ghcr.io/blue-build/base-images/fedora-base-nvidia-open
+# base-image: ghcr.io/blue-build/base-images/fedora-base
 image-version: latest # latest is also supported if you want new updates ASAP
 
 labels:
@@ -16,10 +17,9 @@ labels:
 # module configuration, executed in order
 # you can include multiple instances of the same module
 modules:
-  # - from-file: common/ogc-kernel.yml
-  # - from-file: nvidia/akmods.yml
-  # - from-file: common/initramfs.yml
-  # - from-file: nvidia/kargs.yml
+  - from-file: common/ogc-kernel.yml
+  - from-file: nvidia/akmods.yml
+  - from-file: nvidia/kargs.yml
   - from-file: nvidia/os-release.yml
   - from-file: common/steam.yml
   - from-file: common/files.yml
@@ -27,8 +27,9 @@ modules:
   - from-file: common/systemd.yml
   - from-file: common/flatpak.yml
   - from-file: common/brew.yml
-  - from-file: common/nix.yml
+  # - from-file: common/nix.yml
   - from-file: common/systemd.yml
+  - from-file: common/initramfs.yml
 
   - type: signing # this sets up the proper policy & signing files for signed images to work fully
 ...

@@ -1,20 +1,8 @@
-# recipes/ogc-kernel.yml
-modules:
-  # 1. Copy /kernel-rpms directly from the matching ublue akmods image
-  - type: copy
-    from: ghcr.io/ublue-os/akmods-extra:ogc-45
-    src: /kernel-rpms
-    dest: /tmp/kernel-rpms
-
-  # 2. Remove the base image's kernel and install the cached OGC kernel RPMs
-  - type: script
-    snippets:
-      - |
-        set -oue pipefail
-        OLD_KERNELS=$(rpm -qa 'kernel*' | grep -Ev '^kernel-(headers|srpm-macros|rpm-macros)' || true)
-        if [ -n "${OLD_KERNELS}" ]; then
-          rpm -e --nodeps --noscripts ${OLD_KERNELS}
-        fi
-
-        dnf5 install -y /tmp/kernel-rpms/kernel-*.rpm
-        rm -rf /tmp/kernel-rpms
+# yaml-language-server: $schema=https://schema.blue-build.org/modules/dnf-v2.json
+---
+type: containerfile
+snippets:
+  - |
+    RUN --mount=type=bind,from=ghcr.io/ublue-os/akmods:ogc-45,src=/kernel-rpms,dst=/tmp/kernel-rpms \
+        dnf5 -y install /tmp/kernel-rpms/kernel-*.rpm --allow-downgrade --allowerasing
+...
