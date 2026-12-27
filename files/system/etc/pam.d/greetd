@@ -1,4 +1,5 @@
 #%PAM-1.0
+auth       sufficient  pam_fprintd.so
 auth       substack    system-auth
 auth       optional    pam_oo7.so
 auth       include     postlogin
